@@ -10,33 +10,34 @@ import argparse
 from re import search
 #
 #
+# Variables:
 headers={
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_9_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.47 Safari/537.36'
 }
 
-regUrl = "https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)"
+# regUrl = "https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)"
 
+# Arguments:
 parser = argparse.ArgumentParser(description="Search terms in remote server headers")
-
 parser.add_argument("url", help="specify a valid url. [mandatory)")
 parser.add_argument("-s", "--search", help="Specify term to look for in headers")
 
 args = parser.parse_args()
 
-    
+# Functions:    
 def get_headers(url,headers):
-    req = url.Request(
+    req = ulr.Request(
     url, 
     data=None, 
     headers= headers
     )
-    resp = url.urlopen(req)
+    resp = ulr.urlopen(req)
     return resp.headers
     
 
 def all():
     print('\n')
-    print(get_headers(url,headers))
+    print(get_headers(args.url,headers))
     exit()
 
     
@@ -50,9 +51,9 @@ def select(url, query):
         if i == len(h) - 1:
             print('\nNo ',query, ' header')
 
-
+# Main:
 if args.search is not None:
-    select(args.url, search)
+    print('\nLook for specific word in response headers for:\n==============================================\n','==>', args.url)
+    select(args.url, args.search)
 else:
     all()
-
